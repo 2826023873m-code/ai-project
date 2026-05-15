@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>AI聊天助手</title>
+
+    <!-- 样式 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- highlight.js 主题 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+
+    <!-- highlight.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- marked.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- 左侧聊天列表 -->
+    <div class="sidebar">
+        <button id="new-chat">+ 新聊天</button>
+        <div id="chat-list"></div>
+    </div>
+
+    <!-- 右侧聊天区域 -->
+    <div class="main">
+        <h1>AI聊天助手</h1>
+        <div id="chat-box"></div>
+        <div class="input-area">
+            <input type="text" id="message" placeholder="输入消息...">
+            <button id="send-btn">发送</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- 脚本 -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+/* 整体布局 */
+.app{
+    display:flex;
+    height:100vh;
+    font-family:sans-serif;
+    color:white;
+    background:#0f172a;
+}
+
+/* 左侧聊天列表 */
+.sidebar{
+    width:260px;
+    background:#111827;
+    padding:20px;
+    border-right:1px solid rgba(255,255,255,0.1);
+}
+
+#new-chat{
+    width:100%;
+    height:50px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+.chat-item{
+    position: relative;
+    padding:12px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.05);
+    margin-bottom:10px;
+    cursor:pointer;
+}
+
+/* 重命名/删除按钮 */
+.chat-item .rename-btn,
+.chat-item .delete-btn {
+    position: absolute;
+    top:50%;
+    transform: translateY(-50%);
+    background:transparent;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.chat-item .rename-btn {
+    right:28px;
+    color:#facc15;
+}
+
+.chat-item .delete-btn {
+    right:8px;
+    color:#f87171;
+}
+
+/* 右侧主区域 */
+.main{
+    flex:1;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+}
+
+#chat-box{
+    flex:1;
+    overflow-y:auto;
+    padding-bottom:20px;
+}
+
+/* 输入框区域 */
+.input-area{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.input-area input{
+    flex:1;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+}
+
+.input-area button{
+    padding:10px 20px;
+    border-radius:8px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+/* 消息气泡 */
+.message{
+    display:flex;
+    gap:12px;
+    margin-bottom:20px;
+    align-items:flex-start;
+}
+
+.message.user{
+    justify-content:flex-end;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.message-content{
+    max-width:70%;
+    padding:14px 18px;
+    border-radius:18px;
+    line-height:1.6;
+    word-break:break-word;
+}
+
+/* 用户消息气泡 */
+.message.user .message-content{
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    color:white;
+}
+
+/* AI消息气泡 */
+.message.ai .message-content{
+    background:rgba(255,255,255,0.08);
+    color:white;
+}
+
+/* Markdown 代码块 */
+.message-content pre{
+    background:#0f172a;
+    padding:16px;
+    border-radius:12px;
+    overflow:auto;
+    margin-top:10px;
+}
+
+.message-content code{
+    font-family:monospace;
+    font-size:14px;
+}
+
+/* AI Loading 动画 */
+.loading {
+    display:flex;
+    gap:6px;
+}
+.loading span {
+    display:inline-block;
+    width:8px;
+    height:8px;
+    background:white;
+    border-radius:50%;
+    animation: bounce 0.6s infinite alternate;
+}
+@keyframes bounce {
+    to { transform: translateY(-8px); }
+}
