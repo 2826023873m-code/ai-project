@@ -5,10 +5,11 @@
     <title>AI聊天助手</title>
 
     <!-- 样式 -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="/static/style.css">
 
     <!-- highlight.js 主题 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 
     <!-- highlight.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -30,16 +31,24 @@
     <div class="main">
         <h1>AI聊天助手</h1>
         <div id="chat-box"></div>
+
         <div class="input-area">
-            <input type="text" id="message" placeholder="输入消息...">
-            <button id="send-btn">发送</button>
+            <input
+                type="text"
+                id="message"
+                placeholder="输入消息..."
+            >
+
+            <button id="send-btn">
+                发送
+            </button>
         </div>
     </div>
 
 </div>
 
 <!-- 脚本 -->
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="/static/script.js"></script>
 
 </body>
 </html>
